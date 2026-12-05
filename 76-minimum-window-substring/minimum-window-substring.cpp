@@ -2,47 +2,38 @@ class Solution {
 public:
     string minWindow(string s, string t) {
         unordered_map<char, int> need;
+        for(char ch: t) need[ch]++;
+        int req_chars = need.size();
 
-        for (char c : t) {
-            need[c]++;
-        }
-
-        int required = need.size();
-        int formed = 0;
-
-        unordered_map<char, int> window;
-
-        int left = 0;
+        unordered_map<char, int> win;
+        int st = 0;
+        int lef = 0;
         int minLen = INT_MAX;
-        int start = 0;
+        int n = s.size();
+        int formed_chars = 0;
 
-        for (int right = 0; right < s.size(); right++) {
-            char c = s[right];
+        for(int rig=0; rig<n; rig++){
+            char ch = s[rig];
 
-            window[c]++;
-
-            if (need.contains(c) && window[c] == need[c]) {
-                formed++;
+            win[ch]++;
+            if(need.contains(ch) && need[ch]==win[ch]){
+                formed_chars++;
             }
 
-            while (formed == required) {
-                if (right - left + 1 < minLen) {
-                    minLen = right - left + 1;
-                    start = left;
+            while(formed_chars==req_chars){
+                if(minLen > rig - lef + 1){
+                    minLen = rig - lef + 1;
+                    st = lef;
                 }
 
-                char leftChar = s[left];
-                window[leftChar]--;
-
-                if (need.contains(leftChar) &&
-                    window[leftChar] < need[leftChar]) {
-                    formed--;
+                char lef_char = s[lef++];
+                win[lef_char]--;
+                if(need.contains(lef_char) && need[lef_char]>win[lef_char]){
+                    formed_chars--;
                 }
-
-                left++;
             }
         }
 
-        return minLen == INT_MAX ? "" : s.substr(start, minLen);
+        return minLen == INT_MAX ? "" : s.substr(st, minLen);        
     }
 };
