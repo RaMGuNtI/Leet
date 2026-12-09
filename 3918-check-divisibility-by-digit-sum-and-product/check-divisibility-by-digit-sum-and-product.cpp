@@ -1,15 +1,18 @@
 class Solution {
 public:
     bool checkDivisibility(int n) {
-        long long s = 0;
-        long long p = 1;
-        int org = n;
-        while(n){
-            int las = n%10;
-            n/=10;
-            s+=las;
-            p*=las;
+        long long dig_sum = 0;
+        long long pro_sum = 1;
+
+        int dig = n;
+        while(dig){
+            int ones_digit = dig%10;
+            dig/=10;
+
+            dig_sum+=ones_digit;
+            pro_sum*=ones_digit;
         }
-        return org%(s+p)==0;
+
+        return n%(dig_sum+pro_sum)==0;
     }
 };
