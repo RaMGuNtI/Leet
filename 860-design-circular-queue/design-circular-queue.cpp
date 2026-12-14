@@ -1,59 +1,57 @@
 class MyCircularQueue {
 public:
-    vector<int> arr;
-    int front;
-    int back;
-    int capacity;
-    int curr_size;
-
+    vector<int> dq;
+    int f, b, cap, siz;
     MyCircularQueue(int k) {
-        arr.resize(k);
-        capacity = k;
-        curr_size = 0;
-        front = -1;
-        back = -1;
+        dq = {};
+        f = -1;
+        b = -1;
+        cap = k;
+        siz = 0;
+
+        dq.resize(k);    
     }
     
     bool enQueue(int value) {
-        if(curr_size==capacity) return false;
-        if(curr_size==0){
-            front = 0;
-            back = 0;
+        if(siz==cap) return false;
+
+        if(siz==0){
+            f = 0;
+            b = 0;
         }else{
-            back++;
+            b++;
         }
-        arr[back%capacity] = value;
-        curr_size++;
+
+        dq[b%cap] = value;
+        siz++;
+
         return true;
     }
     
     bool deQueue() {
-        if(curr_size==0) return false;
-        front++;
-        curr_size--;
-        if(curr_size==0){
-            front = -1;
-            back = -1;
-        }
+        if(siz==0) return false;
+        f++;
+        siz--;
+
         return true;
     }
     
     int Front() {
-        if(curr_size==0) return -1;
-        return arr[front%capacity];
+        if(siz==0) return -1;
+        return dq[f%cap];
     }
     
     int Rear() {
-        if(curr_size==0) return -1;
-        return arr[back%capacity];
+        if(siz==0) return -1;
+        return dq[b%cap];
     }
     
     bool isEmpty() {
-        return curr_size==0;
+        return siz==0;
     }
     
     bool isFull() {
-        return curr_size==capacity;
+        return siz==cap;
     }
 };
 
