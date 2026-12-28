@@ -21,15 +21,11 @@ public:
             pref[i] = diff[i] + pref[i-1];
         }
 
-        unordered_set<int> lighted_idxs;
         int res = 0;
         for(int i=0; i<n; i++){
             if(pref[i]==0){
-                if(lighted_idxs.contains(i-1) || lighted_idxs.contains(i+1) || lighted_idxs.contains(i)) continue;
-                else{
-                    res++;
-                    lighted_idxs.insert(i+1);
-                }
+                res++;
+                i+=2;
             }
         }
 
