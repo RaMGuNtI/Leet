@@ -1,52 +1,40 @@
 class Solution {
 public:
     vector<int> findOrder(int numCourses, vector<vector<int>>& prerequisites) {
-
         vector<vector<int>> adj(numCourses);
 
-        for(auto i : prerequisites) {
-            adj[i[1]].push_back(i[0]);
+        for(auto e: prerequisites){
+            adj[e[1]].push_back(e[0]);
         }
 
         vector<int> indegree(numCourses, 0);
-
-        for(auto i : adj) {
-            for(int j : i) {
-                indegree[j]++;
+        for(int i=0; i<numCourses; i++){
+            for(int e: adj[i]){
+                indegree[e]++;
             }
         }
 
         queue<int> q;
-
-        for(int i = 0; i < numCourses; i++) {
-            if(indegree[i] == 0) {
-                q.push(i);
-            }
+        for(int i=0; i<numCourses; i++){
+            if(indegree[i]==0) q.push(i);
         }
 
-        vector<int> ans;
+        vector<int> res;
 
-        while(!q.empty()) {
-
-            int fr = q.front();
+        while(!q.empty()){
+            int ft = q.front();
             q.pop();
 
-            ans.push_back(fr);
+            res.push_back(ft);
+            for(auto neigh: adj[ft]){
+                indegree[neigh]--;
 
-            for(int i : adj[fr]) {
-
-                indegree[i]--;
-
-                if(indegree[i] == 0) {
-                    q.push(i);
-                }
+                if(indegree[neigh]==0) q.push(neigh);
             }
         }
 
-        if(ans.size() != numCourses) {
-            return {};
-        }
+        for(int i: indegree) if(i) return {};
 
-        return ans;
+        return res;
     }
 };
