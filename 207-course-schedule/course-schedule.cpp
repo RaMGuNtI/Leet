@@ -3,39 +3,33 @@ public:
     bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
         vector<vector<int>> adj(numCourses);
 
-        for(int i=0; i<prerequisites.size(); i++){
-            adj[prerequisites[i][0]].push_back(prerequisites[i][1]);
+        for(auto each: prerequisites){
+            adj[each[0]].push_back(each[1]);
         }
 
         vector<int> indegree(numCourses, 0);
-        for(auto i: adj){
-            for(int j: i){
-                indegree[j]++;
+        for(int i=0; i<numCourses; i++){
+            for(int j=0; j<adj[i].size(); j++){
+                indegree[adj[i][j]]++;
             }
         }
 
         queue<int> q;
         for(int i=0; i<numCourses; i++){
-            if(indegree[i]==0){
-                q.push(i);
-            }
+            if(indegree[i]==0) q.push(i);
         }
-        
+
         while(!q.empty()){
-            int fr = q.front();
+            int ft = q.front();
             q.pop();
 
-            for(int i: adj[fr]){
-                indegree[i]--;
-                if(indegree[i]==0){
-                    q.push(i);
-                }
+            for(auto neigh: adj[ft]){
+                indegree[neigh]--;
+                if(indegree[neigh]==0) q.push(neigh);
             }
         }
 
-        for(int i: indegree){
-            if(i) return false;
-        }
+        for(int i: indegree) if(i) return false;
 
         return true;
     }
