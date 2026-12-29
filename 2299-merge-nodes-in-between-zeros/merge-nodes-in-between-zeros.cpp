@@ -11,27 +11,22 @@
 class Solution {
 public:
     ListNode* mergeNodes(ListNode* head) {
-        vector<long long> vals;
-        ListNode* temp = head;
-        long long res = 0;
+        ListNode* modify = head->next; 
+        ListNode* nextSum = modify;
 
-        while(temp){
-            if(temp->val==0){
-                if(res) vals.push_back(res);
-                res = 0;
+        while (nextSum != nullptr) {
+            int sum = 0;
+            while (nextSum->val != 0) {
+                sum += nextSum->val;
+                nextSum = nextSum->next;
             }
-            res+=temp->val;
-            temp = temp->next;
-        }
 
-        ListNode* newHead = new ListNode(vals[0]);
-        ListNode* prev = newHead;
-        for(int i=1; i<vals.size(); i++){
-            ListNode* newNode = new ListNode(vals[i]);
-            prev->next = newNode;
-            prev = newNode;
+            modify->val = sum;
+            nextSum = nextSum->next;
+            modify->next = nextSum;
+            modify = modify->next;
         }
-
-        return newHead;
+        
+        return head->next;
     }
 };
